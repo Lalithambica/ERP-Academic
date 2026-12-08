@@ -1,12 +1,17 @@
 
+import { useLocation, useSearchParams } from 'react-router-dom'
 import './login.css'
-
-const API_URL = 'http://localhost:8080'
+import { API_URL } from './api'
 
 function Login() {
-  const handleGoogleLogin = () => {
-    window.location.href = `${API_URL}/oauth2/authorization/google`
-  }
+  const [searchParams] = useSearchParams()
+  const location = useLocation()
+
+  // ?loginError=true comes from the backend when Google login fails or is
+  // cancelled; state.message comes from the dashboard when not logged in
+  const message = searchParams.get('loginError')
+    ? 'Google sign-in failed or was cancelled. Please try again.'
+    : location.state?.message
 
   return (
     <div className="login-page">
@@ -20,10 +25,12 @@ function Login() {
 
         <div className="login-form">
           <h2>Welcome Back</h2>
-          <p>Sign in to your faculty account</p>
+          <p>Sign in with your faculty or admin account</p>
+
+          {message && <div className="login-error">{message}</div>}
 
           <a
-            href="http://localhost:8080/oauth2/authorization/google"
+            href={`${API_URL}/oauth2/authorization/google`}
             className="google-login-button"
           >
             <span className="google-logo">G</span>
@@ -36,7 +43,7 @@ function Login() {
         </div>
 
         <footer>
-          Academic ERP · Faculty Portal
+          Academic ERP · Faculty &amp; Admin Portal
         </footer>
       </div>
     </div>

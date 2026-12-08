@@ -30,10 +30,13 @@ spring:
               - profile
               - email
 
+# Must be at the top level (not under "spring:"), because
+# CustomOidcUserService reads it as ${app.security.admin-emails}.
+# Comma-separated list of Google accounts that get ROLE_ADMIN.
+app:
+  security:
+    admin-emails: ${ADMIN_EMAILS:}
 
-  app:
-    security:
-      admin-emails: ${ADMIN_EMAILS:}
 server:
   port: 8080
 

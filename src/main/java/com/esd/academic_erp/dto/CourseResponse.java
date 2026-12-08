@@ -14,4 +14,7 @@ public class CourseResponse {
     private String courseCode;
     private String name;
     private Integer credits;
+    private Integer year;
+    private String term;
+    private Integer capacity;
 }

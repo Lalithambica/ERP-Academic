@@ -8,6 +8,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserRequest;
 import org.springframework.security.oauth2.client.oidc.userinfo.OidcUserService;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
+import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 
@@ -38,7 +40,10 @@ public class CustomOidcUserService extends OidcUserService {
         String email = oidcUser.getAttribute("email");
 
         if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException(
+            // An OAuth2AuthenticationException makes Spring Security treat this
+            // as a failed login (redirect to the failure URL) instead of a 500
+            throw new OAuth2AuthenticationException(
+                    new OAuth2Error("missing_email"),
                     "Google account did not provide an email address"
             );
         }

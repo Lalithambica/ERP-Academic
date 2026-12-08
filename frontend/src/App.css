@@ -30,6 +30,8 @@ body {
 .header h1 {
   margin: 0;
   font-size: 24px;
+  /* explicit colour: index.css otherwise switches h1/h2 with the OS theme */
+  color: white;
 }
 
 .header a {
@@ -53,6 +55,7 @@ body {
 .dashboard h2 {
   font-size: 30px;
   margin-bottom: 8px;
+  color: #172554;
 }
 
 .subtitle {
@@ -360,4 +363,53 @@ tbody tr:hover {
 
 .unauthorized-message h2 {
   margin-bottom: 12px;
+  color: #a12626;
+}
+
+/* Logged-in user, role and logout in the header */
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-user-name {
+  font-size: 15px;
+}
+
+.role-badge {
+  background: #1e40af;
+  color: #dbeafe;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.header button {
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  padding: 9px 16px;
+  border: 1px solid #93c5fd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.header button:hover {
+  background: #1e40af;
+}
+
+/* Admin dashboard */
+
+.faculty-meta {
+  color: #64748b;
+  margin: -10px 0 20px;
+  font-size: 14px;
+}
+
+.dashboard .error {
+  margin-bottom: 25px;
 }
